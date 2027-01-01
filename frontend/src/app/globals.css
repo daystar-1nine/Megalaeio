@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Authoritative MEGALEIO 2027 Brand Palette */
+  --color-brick-red: #D62828;
+  --color-brick-red-dark: #B51F1F;
+  --color-sunny-yellow: #FFC300;
+  --color-sunny-yellow-hover: #EAB300;
+  --color-electric-blue: #1D4ED8;
+  --color-electric-blue-dark: #1E40AF;
+  --color-success-green: #15803D;
+  --color-charcoal: #151922;
+  --color-charcoal-soft: #222736;
+  --color-off-white: #F4F5F7;
+
+  /* Semantic Surface & Text Tokens */
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECEEF2;
+  --color-border: #D5DAE3;
+  --color-border-strong: #151922;
+  --color-ink: #151922;
+  --color-ink-muted: #4A5162;
+  --color-ink-subtle: #646C7E;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEF2F2;
+  --color-warning: #92400E;
+  --color-warning-bg: #FFFBEB;
+  --color-success-bg: #F0FDF4;
+  --color-info-bg: #EFF6FF;
+
+  /* Typography */
+  --font-display: var(--font-fredoka), "Fredoka", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-off-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-off-white);
+    color: var(--color-ink);
+  }
+
+  /* Accessible crisp focus ring on all interactive controls */
+  :focus-visible {
+    outline: 3px solid var(--color-electric-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle engineering drafting grid — used sparingly on hero & blueprint bands */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(21, 25, 34, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 25, 34, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 245, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 245, 247, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle architectural dot plate (echoing modular building plates without cartoon clutter) */
+.modular-stud-strip {
+  background-image: radial-gradient(rgba(21, 25, 34, 0.16) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
